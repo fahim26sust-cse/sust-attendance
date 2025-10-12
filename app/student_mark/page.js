@@ -421,14 +421,14 @@ export default function TheoryMarksStudentPage() {
                     }}
                   >
                     {myMarks.reduce((total, mark) => {
-                      // return total + (mark.TT1 || 0) + (mark.TT2 || 0) + (mark.attendance || 0) + (mark.finalMarks || 0) + mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0;
-                      return (
-                        total +
-                        (((mark.TT1 || 0) + (mark.TT2 || 0)) / 2) +
-                        (mark.attendance || 0) +
-                        (mark.finalMarks || 0) +
-                        (mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0)
-                      );
+                      return total + (mark.TT1 || 0) + (mark.TT2 || 0) + (mark.attendance || 0) + (mark.finalMarks || 0) + mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0;
+                      // return (
+                      //   total +
+                      //   (((mark.TT1 || 0) + (mark.TT2 || 0)) / 2) +
+                      //   (mark.attendance || 0) +
+                      //   (mark.finalMarks || 0) +
+                      //   (mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0)
+                      // );
                     }, 0)}
                   </Typography>
                 </Box>
@@ -460,14 +460,14 @@ export default function TheoryMarksStudentPage() {
                   >
                     {calculateGrade(
                       myMarks.reduce((total, mark) => {
-                        // return total + (mark.TT1 || 0) + (mark.TT2 || 0) + (mark.attendance || 0) + (mark.finalMarks || 0) + mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0;
-                        return (
-                        total +
-                        (((mark.TT1 || 0) + (mark.TT2 || 0)) / 2) +
-                        (mark.attendance || 0) +
-                        (mark.finalMarks || 0) +
-                        (mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0)
-                      );
+                        return total + (mark.TT1 || 0) + (mark.TT2 || 0) + (mark.attendance || 0) + (mark.finalMarks || 0) + mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0;
+                      //   return (
+                      //   total +
+                      //   (((mark.TT1 || 0) + (mark.TT2 || 0)) / 2) +
+                      //   (mark.attendance || 0) +
+                      //   (mark.finalMarks || 0) +
+                      //   (mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0)
+                      // );
                       }, 0)
                     )}
                   </Typography>
