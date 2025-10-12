@@ -308,7 +308,7 @@ export default function TheoryMarksStudentPage() {
                               '&:hover': { backgroundColor: 'rgba(0,255,255,0.08)' },
                             }}
                           >
-                            <TableCell align="center">TT1</TableCell>
+                            <TableCell align="center">TT1 (Out of 10)</TableCell>
                             <TableCell align="center">{m.TT1 ?? '—'}</TableCell>
                           </TableRow>
                           <TableRow
@@ -318,7 +318,7 @@ export default function TheoryMarksStudentPage() {
                               '&:hover': { backgroundColor: 'rgba(0,255,255,0.08)' },
                             }}
                           >
-                            <TableCell align="center">TT2</TableCell>
+                            <TableCell align="center">TT2 (Out of 10)</TableCell>
                             <TableCell align="center">{m.TT2 ?? '—'}</TableCell>
                           </TableRow>
                           <TableRow
@@ -328,7 +328,7 @@ export default function TheoryMarksStudentPage() {
                               '&:hover': { backgroundColor: 'rgba(0,255,255,0.08)' },
                             }}
                           >
-                            <TableCell align="center">Attendance</TableCell>
+                            <TableCell align="center">Attendance (Out of 10)</TableCell>
                             <TableCell align="center">{m.attendance ?? '—'}</TableCell>
                           </TableRow>
                           <TableRow
@@ -421,7 +421,14 @@ export default function TheoryMarksStudentPage() {
                     }}
                   >
                     {myMarks.reduce((total, mark) => {
-                      return total + (mark.TT1 || 0) + (mark.TT2 || 0) + (mark.attendance || 0) + (mark.finalMarks || 0) + mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0;
+                      // return total + (mark.TT1 || 0) + (mark.TT2 || 0) + (mark.attendance || 0) + (mark.finalMarks || 0) + mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0;
+                      return (
+                        total +
+                        (((mark.TT1 || 0) + (mark.TT2 || 0)) / 2) +
+                        (mark.attendance || 0) +
+                        (mark.finalMarks || 0) +
+                        (mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0)
+                      );
                     }, 0)}
                   </Typography>
                 </Box>
@@ -453,7 +460,14 @@ export default function TheoryMarksStudentPage() {
                   >
                     {calculateGrade(
                       myMarks.reduce((total, mark) => {
-                        return total + (mark.TT1 || 0) + (mark.TT2 || 0) + (mark.attendance || 0) + (mark.finalMarks || 0) + mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0;
+                        // return total + (mark.TT1 || 0) + (mark.TT2 || 0) + (mark.attendance || 0) + (mark.finalMarks || 0) + mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0;
+                        return (
+                        total +
+                        (((mark.TT1 || 0) + (mark.TT2 || 0)) / 2) +
+                        (mark.attendance || 0) +
+                        (mark.finalMarks || 0) +
+                        (mark.assignments?.reduce((sum, assignment) => sum + (assignment.score || 0), 0) || 0)
+                      );
                       }, 0)
                     )}
                   </Typography>
